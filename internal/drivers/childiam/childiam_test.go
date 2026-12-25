@@ -9,8 +9,8 @@ import (
 
 const (
 	testAccount = "123456789012"
-	clusterRole = "arn:aws:iam::123456789012:role/credproducer-child/cluster-0123456789abcdef"
-	nodeRole    = "arn:aws:iam::123456789012:role/credproducer-child/node-fedcba9876543210"
+	clusterRole = "arn:aws:iam::123456789012:role/credproducer-child/vended/cluster-0123456789abcdef"
+	nodeRole    = "arn:aws:iam::123456789012:role/credproducer-child/vended/node-fedcba9876543210"
 	nodeProfile = "arn:aws:iam::123456789012:instance-profile/node-gen1"
 
 	punctuatedProfile = "arn:aws:iam::123456789012:instance-profile/team:ci/a!b/node-gen1"
@@ -37,7 +37,8 @@ func TestEKS(t *testing.T) {
 		{name: "missing node profile", drop: []string{NodeProfileEnv}, wantErr: NodeProfileEnv},
 		{name: "role in another account", set: map[string]string{NodeRoleEnv: strings.Replace(nodeRole, testAccount, "210987654321", 1)}, wantErr: NodeRoleEnv},
 		{name: "role outside the path", set: map[string]string{NodeRoleEnv: "arn:aws:iam::123456789012:role/node"}, wantErr: NodeRoleEnv},
-		{name: "wildcard role", set: map[string]string{NodeRoleEnv: "arn:aws:iam::123456789012:role/credproducer-child/*"}, wantErr: NodeRoleEnv},
+		{name: "role directly under the parent path", set: map[string]string{NodeRoleEnv: strings.Replace(nodeRole, "vended/", "", 1)}, wantErr: NodeRoleEnv},
+		{name: "wildcard role", set: map[string]string{NodeRoleEnv: "arn:aws:iam::123456789012:role/credproducer-child/vended/*"}, wantErr: NodeRoleEnv},
 		{name: "role in place of the profile", set: map[string]string{NodeProfileEnv: nodeRole}, wantErr: NodeProfileEnv},
 		{name: "one role for both", set: map[string]string{ClusterRoleEnv: nodeRole}, wantErr: "must differ"},
 	} {

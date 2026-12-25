@@ -17,7 +17,7 @@ import (
 // cluster selected for reuse. A request rejected for its role inputs must not
 // run eksctl at all: teardown would delete that cluster.
 func TestRejectedEKSRolesLeaveReusedClusterAlone(t *testing.T) {
-	const role = "arn:aws:iam::123456789012:role/credproducer-child/"
+	const role = "arn:aws:iam::123456789012:role/credproducer-child/vended/"
 	valid := map[string]string{
 		childiam.AccountEnv:     "123456789012",
 		childiam.ClusterRoleEnv: role + "cluster-0123456789abcdef",

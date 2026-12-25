@@ -22,8 +22,8 @@ import (
 
 func testRoles(node string) *childiam.EKSRoles {
 	return &childiam.EKSRoles{
-		ClusterRoleARN: "arn:aws:iam::123456789012:role/credproducer-child/cluster-0123456789abcdef",
-		NodeRoleARN:    "arn:aws:iam::123456789012:role/credproducer-child/" + node,
+		ClusterRoleARN: "arn:aws:iam::123456789012:role/credproducer-child/vended/cluster-0123456789abcdef",
+		NodeRoleARN:    "arn:aws:iam::123456789012:role/credproducer-child/vended/" + node,
 		NodeProfileARN: "arn:aws:iam::123456789012:instance-profile/" + node,
 	}
 }
@@ -61,14 +61,14 @@ func TestPreProvisionedRoleConfigs(t *testing.T) {
 
 	cluster, nodes := configs(t, testRoles("node-fedcba9876543210"))
 	for _, want := range []string{
-		"\niam:\n  serviceRoleARN: \"arn:aws:iam::123456789012:role/credproducer-child/cluster-0123456789abcdef\"\n",
+		"\niam:\n  serviceRoleARN: \"arn:aws:iam::123456789012:role/credproducer-child/vended/cluster-0123456789abcdef\"\n",
 		"\n  authenticationMode: API\n",
 	} {
 		if !strings.Contains(cluster, want) {
 			t.Errorf("cluster config lacks %q:\n%s", want, cluster)
 		}
 	}
-	want := "\n  iam:\n    instanceRoleARN: \"arn:aws:iam::123456789012:role/credproducer-child/node-fedcba9876543210\"\n    instanceProfileARN: \"arn:aws:iam::123456789012:instance-profile/node-fedcba9876543210\"\n  disablePodIMDS: true\n"
+	want := "\n  iam:\n    instanceRoleARN: \"arn:aws:iam::123456789012:role/credproducer-child/vended/node-fedcba9876543210\"\n    instanceProfileARN: \"arn:aws:iam::123456789012:instance-profile/node-fedcba9876543210\"\n  disablePodIMDS: true\n"
 	if !strings.Contains(nodes, want) {
 		t.Errorf("nodegroup config lacks %q:\n%s", want, nodes)
 	}
@@ -106,7 +106,7 @@ type fakeRegion struct {
 
 func (f *fakeAWS) ListInstanceProfilesForRole(_ context.Context, in *iam.ListInstanceProfilesForRoleInput, _ ...func(*iam.Options)) (*iam.ListInstanceProfilesForRoleOutput, error) {
 	out := &iam.ListInstanceProfilesForRoleOutput{}
-	held := "arn:aws:iam::" + f.account + ":role/credproducer-child/" + *in.RoleName
+	held := "arn:aws:iam::" + f.account + ":role/credproducer-child/vended/" + *in.RoleName
 	if f.heldRole != "" {
 		held = f.heldRole
 	}

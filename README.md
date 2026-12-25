@@ -58,8 +58,8 @@ values that were deployed. Leave them all unset for existing installations.
 | Variable | Value |
 | --- | --- |
 | `IMAGETEST_CHILD_ROLE_ACCOUNT` | The twelve-digit AWS account ID. Turns the mode on. |
-| `IMAGETEST_EKS_CLUSTER_ROLE_ARN` | The EKS cluster role, under `/credproducer-child/`. |
-| `IMAGETEST_EKS_NODE_ROLE_ARN` | The EKS node role, under `/credproducer-child/`. |
+| `IMAGETEST_EKS_CLUSTER_ROLE_ARN` | The EKS cluster role, directly under `/credproducer-child/vended/`. |
+| `IMAGETEST_EKS_NODE_ROLE_ARN` | The EKS node role, directly under `/credproducer-child/vended/`. |
 | `IMAGETEST_EKS_NODE_INSTANCE_PROFILE_ARN` | The instance profile that holds the node role. |
 
 The variables only choose which roles are requested. Enforce the limits in the
